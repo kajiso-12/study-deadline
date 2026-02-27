@@ -1,0 +1,9 @@
+{
+  "name": "課題締切管理",
+  "short_name": "締切管理",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#4CAF50",
+  "theme_color": "#4CAF50",
+  "orientation": "portrait"
+}

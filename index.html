@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>課題締切管理</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  margin: 0;
+  padding-top: 100px; /* ← 追加（ヘッダー分余白） */
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 40px; /* ← 追加 */
+}
+
+/* ===== ここ追加（アプリバー化） ===== */
+h1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 20px 0;
+  background: #4CAF50;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+h2 {
+  text-align: center;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+ul {
+  padding: 0;
+}
+
+/* ===== 強化カードデザイン ===== */
+li {
+  background: white;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  list-style: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: 0.2s;
+}
+
+li:hover {
+  transform: translateY(-2px);
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-title {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.task-meta {
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.task-actions button {
+  flex: 1;
+  padding: 6px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.completed {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* ===== 期限色 ===== */
+.expired { color: gray; font-weight: bold; }
+.danger-0 { color: #ff0000; font-weight: bold; }
+.danger-1 { color: #ff3300; font-weight: bold; }
+.danger-2 { color: #ff6600; font-weight: bold; }
+.danger-3 { color: #ff9900; font-weight: bold; }
+.danger-7 { color: #e6b800; font-weight: bold; }
+.normal { font-weight: bold; }
+
+/* ===== フィルター ===== */
+.filter-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.filter-btn {
+  flex: 1;
+  background: #e0e0e0;
+  color: black;
+}
+
+.filter-btn.active-filter {
+  background: #4CAF50;
+  color: white;
+}
+
+.badge {
+  background: white;
+  color: #4CAF50;
+  border-radius: 20px;
+  padding: 2px 6px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* ===== スマホ最適化強化 ===== */
+@media (max-width: 480px) {
+  body { padding: 10px; padding-top: 100px; }
+  .container { padding: 15px; }
+  h1 { font-size: 18px; padding: 18px 0; }
+  h2 { font-size: 16px; }
+  input, select, button { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<h1>課題締切管理</h1>
+
+<div class="container">
+
+<form id="task-form">
+<label>課題名</label>
+<input type="text" id="title">
+
+<label>課題の種類</label>
+<select id="type">
+<option value="">選択してください</option>
+<option value="レポート">レポート</option>
+<option value="小テスト">小テスト</option>
+<option value="課題">課題</option>
+<option value="その他">その他</option>
+</select>
+
+<input type="text" id="custom-type"
+placeholder="種類を入力"
+style="display:none;">
+
+<label>締切日</label>
+<input type="date" id="deadline">
+
+<button type="submit" id="submit-btn">追加</button>
+</form>
+
+<hr>
+
+<h2>フィルター</h2>
+<div class="filter-container">
+<button class="filter-btn" id="filter-all">すべて</button>
+<button class="filter-btn" id="filter-active">未完了</button>
+<button class="filter-btn" id="filter-completed">完了</button>
+</div>
+
+<hr>
+
+<h2>課題一覧</h2>
+<ul id="task-list"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
